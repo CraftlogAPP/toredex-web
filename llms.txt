@@ -63,6 +63,10 @@ Gedacht für Hausverwaltung, Facility Management, Industrie und Tor-Service.
 - [Google Play](https://play.google.com/store/apps/details?id=com.toredex.app): Android-App
 - [Dexware](https://dexware.app/): alle Apps von Dexware
 
+## Gratis-Werkzeuge
+
+- [Checkliste Rolltor: Prüfprotokoll gratis online](https://toredex.dexware.app/torpruefung-protokoll-online.html): Checkliste Rolltor als Prüfprotokoll: kraftbetätigte Türen und Tore nach ASR A1.7 kostenlos online dokumentieren, 12 Prüfpunkte, Ampel, PDF.
+
 ## Ratgeber
 
 - [Torprüfung nach ASR A1.7: Checkliste für Rolltore](https://toredex.dexware.app/ratgeber-torpruefung.html): Kraftbetätigte Türen und Tore prüfen nach ASR A1.7: wie oft, wer ist Sachkundiger, was ins Prüfbuch gehört. Mit Checkliste Rolltor und Gratis-Protokoll.
