@@ -65,7 +65,7 @@ Gedacht für Hausverwaltung, Facility Management, Industrie und Tor-Service.
 
 ## Ratgeber
 
-- [Torprüfung nach ASR A1.7: Checkliste für Rolltore](https://toredex.dexware.app/ratgeber-torpruefung.html): Wie oft müssen kraftbetätigte Tore geprüft werden, wer ist Sachkundiger, was gehört ins Prüfbuch? ASR A1.7 und DIN EN 12453 mit 12-Punkte-Checkliste.
+- [Torprüfung nach ASR A1.7: Checkliste für Rolltore](https://toredex.dexware.app/ratgeber-torpruefung.html): Kraftbetätigte Türen und Tore prüfen nach ASR A1.7: wie oft, wer ist Sachkundiger, was ins Prüfbuch gehört. Mit Checkliste Rolltor und Gratis-Protokoll.
 
 ## Rechtliches
 
