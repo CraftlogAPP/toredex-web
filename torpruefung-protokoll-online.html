@@ -282,11 +282,54 @@
       .pt-sheet .unter, .pt-sheet .fuss { break-inside: avoid; }
       .pt-sheet, .pt-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+    /* Ausgefülltes Beispiel, Fachteil, leere Checkliste (23.12.2026) */
+    .pt-oben { margin: 14px 0 18px; }
+    .pt-bsp { background: var(--pk); border: 1px solid var(--pr); border-radius: 16px; padding: 20px; margin: 16px 0; }
+    .pt-bsp p, .pt-fach p { font-size: 15.5px; line-height: 1.6; color: var(--pm); margin: 0 0 14px; }
+    .pt-bsp p:last-child { margin-bottom: 0; }
+    .pt-bsp dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0 0 16px; }
+    .pt-bsp dt { font-size: 12.5px; color: var(--pm); line-height: 1.4; }
+    .pt-bsp dd { font-size: 15px; font-weight: 650; color: var(--pi); line-height: 1.4; margin: 0; }
+    .pt-bt { width: 100%; min-width: 0; border: 0; border-radius: 0; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; line-height: 1.45; background: none; box-shadow: none; }
+    .pt-bt th, .pt-bt td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border: 0; border-top: 1px solid var(--pr); background: none; color: var(--pm); font-size: inherit; font-weight: 400; letter-spacing: 0; }
+    .pt-bt thead th { border-top: 0; font-size: 12.5px; padding-top: 0; }
+    .pt-bt tbody th { color: var(--pi); font-weight: 700; }
+    .pt-bt tr:last-child td, .pt-bt tr:last-child th { border-bottom: 1px solid var(--pr); }
+    .pt-m { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 750; line-height: 1.3; padding: 4px 9px; border-radius: 999px; color: #fff; background: #15803D; }
+    .pt-m.vi { background: var(--pa-w); color: var(--pa-t); } .pt-m.na { background: #64748B; } .pt-m.or { background: #C2410C; } .pt-m.ro { background: #B91C1C; }
+    .pt-erg { border-left: 4px solid #C2410C; padding: 2px 0 2px 14px; margin: 0 0 16px; }
+    .pt-erg p { color: var(--pi); margin: 0 0 6px; }
+    .pt-ctab { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; align-items: center; }
+    .pt-ctab img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--pr); }
+    #leer { display: none; }
+    @media (max-width: 640px) {
+      .pt-bsp { padding: 16px 14px; }
+      .pt-bsp dl { grid-template-columns: 1fr; }
+      .pt-bt, .pt-bt tbody { display: block; min-width: 0; overflow: visible; }
+      .pt-bt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .pt-bt tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 11px 0; border-top: 1px solid var(--pr); }
+      .pt-bt th, .pt-bt td, .pt-bt tr:last-child td, .pt-bt tr:last-child th { display: block; border: 0; padding: 0; }
+      .pt-bt td:last-child { grid-column: 1 / -1; }
+      .pt-ctab { grid-template-columns: 1fr; }
+      .pt-ctab img { max-width: 230px; margin: 0 auto; }
+    }
+    @page hoch { size: A4 portrait; margin: 10mm 12mm; }
+    @media print {
+      body.dr-leer .pt > #protokoll { display: none !important; }
+      body.dr-leer .pt > #leer { display: block !important; page: hoch; }
+      #leer .sub { margin: 0 0 6px; font-size: 11.5px; } #leer .kopf { margin-bottom: 8px; font-size: 12px; } #leer .kopf div { min-height: 24px; padding-top: 5px; }
+      #leer table { font-size: 11px; line-height: 1.3; } #leer td { padding: 4px 5px; } #leer td small { font-size: 9px; line-height: 1.25; }
+      #leer .unter { margin-top: 30px; font-size: 11.5px; } #leer .fuss { font-size: 9.5px; line-height: 1.35; margin-top: 8px; }
+      #leer table { border-radius: 0; } #leer th, #leer td b { font-size: 11px; letter-spacing: 0; }
+      #leer th.k, #leer td.k { width: 46px; text-align: center; vertical-align: middle; }
+      #leer td.k i { display: inline-block; width: 13px; height: 13px; border: 1px solid #333; }
+      #leer .bem { width: 27%; }
+    }
   </style>
   <!-- dxu:start --><link rel="preload" href="/assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/assets/seiten.css?v=2112a" /><script src="/assets/seiten.js?v=2112a" data-inhalt="Auf dieser Seite" defer></script><!-- dxu:ende -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Checkliste Rolltor: Prüfprotokoll für Tore online (ToreDex)","url":"https://toredex.dexware.app/torpruefung-protokoll-online.html","description":"Checkliste Rolltor als Prüfprotokoll angelehnt an ASR A1.7: kraftbetätigte Türen und Tore kostenlos online dokumentieren, 12 Prüfpunkte, Ampel, PDF.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"datePublished":"2026-12-09","dateModified":"2026-12-15"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ToreDex","item":"https://toredex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://toredex.dexware.app/ratgeber-torpruefung.html"},{"@type":"ListItem","position":3,"name":"Prüfprotokoll online","item":"https://toredex.dexware.app/torpruefung-protokoll-online.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das Prüfprotokoll für Tore wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Tore ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Was gehört ins Prüfbuch eines Tores?","acceptedAnswer":{"@type":"Answer","text":"Torangaben, Datum und Art der Prüfung, der Sachkundige, das Ergebnis je Prüfpunkt mit Mängeln, die getroffenen Maßnahmen und der nächste Prüftermin. Die ASR A1.7 sieht vor, das Ergebnis der Prüfung aufzuzeichnen und in der Arbeitsstätte aufzubewahren. Mehr im Ratgeber Torprüfung."}},{"@type":"Question","name":"Wie oft müssen kraftbetätigte Türen und Tore geprüft werden?","acceptedAnswer":{"@type":"Answer","text":"Frist laut Gefährdungsbeurteilung; die ASR A1.7 nennt eine Prüfung vor der ersten Inbetriebnahme, nach wesentlichen Änderungen und wiederkehrend, in der Regel mindestens einmal jährlich, jeweils durch einen Sachkundigen. Viele Betreiber legen dazwischen eine monatliche Sicht- und Funktionskontrolle fest. In Österreich gilt § 8 AM-VO: mindestens einmal im Kalenderjahr, spätestens nach 15 Monaten."}},{"@type":"Question","name":"Ist die Torprüfung eine UVV-Prüfung?","acceptedAnswer":{"@type":"Answer","text":"Umgangssprachlich wird die jährliche Prüfung kraftbetätigter Tore oft so genannt. Maßgeblich für Arbeitsstätten ist die ASR A1.7 „Türen und Tore“; wie die Prüfung in der Praxis abläuft, beschreibt die DGUV Information 208-022. Die 12 Prüfpunkte der Checkliste hier sind daran angelehnt."}},{"@type":"Question","name":"Ersetzt das Werkzeug die Torprüfung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Kraftbetätigte Tore prüft ein Sachkundiger, also jemand mit Ausbildung und Erfahrung an kraftbetätigten Toren, der die einschlägigen Vorschriften und Normen kennt. Das Werkzeug hält nur fest, was er feststellt."}},{"@type":"Question","name":"Wo werden meine Einträge gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF."}},{"@type":"Question","name":"Kann ich das Protokoll am Handy ausfüllen?","acceptedAnswer":{"@type":"Answer","text":"Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“."}},{"@type":"Question","name":"Was kann die ToreDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"ToreDex führt mit zwölf Punkten durch die Prüfung, stuft jeden Befund per Ampel ein und legt jedes Ergebnis mit Fotos im digitalen Prüfbuch ab. Mit Pro erinnert die App am Monatsersten an den Funktionscheck. Zwei Tore bleiben dauerhaft kostenlos, das PDF hat dann ein Wasserzeichen."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das Prüfprotokoll für Tore wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Tore ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Was gehört ins Prüfbuch eines Tores?","acceptedAnswer":{"@type":"Answer","text":"Torangaben, Datum und Art der Prüfung, der Sachkundige, das Ergebnis je Prüfpunkt mit Mängeln, die getroffenen Maßnahmen und der nächste Prüftermin. Die ASR A1.7 sieht vor, das Ergebnis der Prüfung aufzuzeichnen und in der Arbeitsstätte aufzubewahren. Mehr im Ratgeber Torprüfung."}},{"@type":"Question","name":"Wie oft müssen kraftbetätigte Türen und Tore geprüft werden?","acceptedAnswer":{"@type":"Answer","text":"Frist laut Gefährdungsbeurteilung; die ASR A1.7 nennt eine Prüfung vor der ersten Inbetriebnahme, nach wesentlichen Änderungen und wiederkehrend, in der Regel mindestens einmal jährlich, jeweils durch einen Sachkundigen. Viele Betreiber legen dazwischen eine monatliche Sicht- und Funktionskontrolle fest. In Österreich gilt § 8 AM-VO: mindestens einmal im Kalenderjahr, spätestens nach 15 Monaten."}},{"@type":"Question","name":"Ist die Torprüfung eine UVV-Prüfung?","acceptedAnswer":{"@type":"Answer","text":"Umgangssprachlich wird die jährliche Prüfung kraftbetätigter Tore oft so genannt. Maßgeblich für Arbeitsstätten ist die ASR A1.7 „Türen und Tore“; wie die Prüfung in der Praxis abläuft, beschreibt die DGUV Information 208-022. Die 12 Prüfpunkte der Checkliste hier sind daran angelehnt."}},{"@type":"Question","name":"Ersetzt das Werkzeug die Torprüfung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Kraftbetätigte Tore prüft ein Sachkundiger, also jemand mit Ausbildung und Erfahrung an kraftbetätigten Toren, der die einschlägigen Vorschriften und Normen kennt. Das Werkzeug hält nur fest, was er feststellt."}},{"@type":"Question","name":"Gibt es die Checkliste auch leer zum Ausdrucken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der Knopf „Leere Checkliste drucken“ oben auf der Seite öffnet eine A4-Vorlage mit allen 12 Prüfpunkten und Feldern zum Ankreuzen. Im Druckfenster kannst du sie auch als PDF speichern."}},{"@type":"Question","name":"Darf ein Tor mit einem Mangel weiterlaufen?","acceptedAnswer":{"@type":"Answer","text":"Das hängt von der Einstufung ab. Bei Grün bleibt das Tor in Betrieb. Orange heißt: instand setzen, mit Frist und nötigen Auflagen. Bei Rot, etwa bei einer gebrochenen Feder oder einer Sicherheitseinrichtung ohne Funktion, wird das Tor stillgelegt, bis es repariert und erneut geprüft ist."}},{"@type":"Question","name":"Was kann die ToreDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"ToreDex führt mit zwölf Punkten durch die Prüfung, stuft jeden Befund per Ampel ein und legt jedes Ergebnis mit Fotos im digitalen Prüfbuch ab. Mit Pro erinnert die App am Monatsersten an den Funktionscheck. Zwei Tore bleiben dauerhaft kostenlos, das PDF hat dann ein Wasserzeichen."}}]}</script>
 </head>
 <body>
 <!-- dxu:kopf --><div class="dxu-top"><div class="dxu-in"><a class="dxu-brand" href="/"><img src="/assets/apps/toredex-192.webp" alt="" width="34" height="34" /><span>Tore<b>Dex</b></span></a><nav class="dxu-nav" aria-label="Seiten"><a href="/#funktionen">Funktionen</a><a href="/#preise">Preise</a><a href="/#faq">FAQ</a><a href="/ratgeber-torpruefung.html">Ratgeber</a><a class="dxu-btn" href="https://play.google.com/store/apps/details?id=com.toredex.app&amp;referrer=utm_source%3Dtoredex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dtorpruefung-protokoll-online" target="_blank" rel="noopener">App laden</a></nav></div><i class="dxu-lesen" aria-hidden="true"></i></div><!-- /dxu:kopf -->
@@ -297,6 +340,7 @@
       <h1>Checkliste Rolltor: Prüfprotokoll für Tore <span class="pt-hl">online ausfüllen</span></h1>
       <p class="pt-lead">Die Checkliste für Rolltore, Sektionaltore und Schranken: Tor für Tor die 12 Prüfpunkte abhaken und Mängel per Ampel einstufen. Unten entsteht dein Prüfprotokoll für Rolltore und alle kraftbetätigten Türen und Tore, das du als PDF speicherst oder druckst. Kostenlos und ohne Konto. Deine Einträge bleiben auf deinem Gerät.</p>
       <p class="pt-meta">Kostenlos · Ohne Anmeldung · Für Hausverwaltung, Facility Management, Haustechnik und Tor-Service</p>
+      <p class="pt-oben"><button class="pt-btn klein" type="button" data-leer hidden>Leere Checkliste drucken (A4)</button></p>
       <p class="pt-wichtig"><strong>Wichtig:</strong> Das Werkzeug hilft dir, das Ergebnis sauber festzuhalten. Kraftbetätigte Tore prüft ein <strong>Sachkundiger</strong>; das Protokoll ersetzt diese Prüfung nicht.</p>
 
       <section class="pt-tool" id="t-kopf" aria-labelledby="h-kopf">
@@ -432,7 +476,7 @@
 
       <div class="pt-tool" id="t-aktionen">
         <h2><span class="pt-nr">3</span>Speichern</h2>
-        <p class="pt-txt">Unten siehst du dein Protokoll. Speichere es regelmäßig als PDF: Das ist deine Sicherung, falls die Browserdaten gelöscht werden.</p>
+        <p class="pt-txt">Unten siehst du dein Protokoll. Speichere es regelmäßig als PDF: Das ist deine Sicherung, falls die Browserdaten gelöscht werden. Am Handy geht das genauso: im Druckfenster „Als PDF speichern“ wählen, am iPhone über „Teilen“.</p>
         <div class="pt-bar">
           <button class="pt-btn" type="button" id="a-pdf">Als PDF speichern / drucken</button>
           <button class="pt-btn leise" type="button" id="a-csv">Als Tabelle (CSV, Excel)</button>
@@ -471,6 +515,56 @@
         <p>Datum, Tor und Befund trägst du hier selbst ein, genau wie auf Papier. In der ToreDex-App sammelst du alle Tore einer Liegenschaft, jeder Befund bekommt Foto und GPS-Stempel, und jedes Ergebnis landet im digitalen Prüfbuch, aus dem das PDF entsteht.</p>
       </div>
 
+      <h2 class="pt-faq-h" id="beispiel">Beispiel: ausgefülltes Prüfprotokoll für ein Rolltor</h2>
+      <div class="pt-bsp">
+        <p>Ein erfundenes Beispiel, wie ein fertiger Eintrag aussehen kann: Rolltor an einer Laderampe, jährliche Prüfung, ein Mangel. Die Notizen sind kurz, aber so genau, dass ein anderer die Stelle findet.</p>
+        <dl>
+          <div><dt>Betreiber</dt><dd>Muster Immobilien GmbH</dd></div>
+          <div><dt>Tor</dt><dd>Tor 3 Rampe Süd, Rolltor, kraftbetätigt</dd></div>
+          <div><dt>Prüfung</dt><dd>Wiederkehrende Prüfung, 14.01.2027</dd></div>
+          <div><dt>Geprüft von</dt><dd>M. Beispiel, Sachkundiger der Torbaufirma</dd></div>
+        </dl>
+        <table class="pt-bt">
+          <thead><tr><th scope="col">Prüfpunkt</th><th scope="col">Ergebnis</th><th scope="col">Was im Protokoll steht</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Kennzeichnung &amp; Typenschild</th><td><span class="pt-m">i. O.</span></td><td>Typenschild lesbar, Baujahr 2016, CE-Zeichen vorhanden</td></tr>
+            <tr><th scope="row">2. Schließkantensicherung</th><td><span class="pt-m or">Mangel</span></td><td>Gummiprofil rechts auf rund 20 cm eingerissen. Tor stoppt und fährt bei Berührung zurück, dreimal getestet</td></tr>
+            <tr><th scope="row">3. Lichtschranke / Lichtgitter</th><td><span class="pt-m">i. O.</span></td><td>Tor stoppt beim Unterbrechen, Optiken gereinigt</td></tr>
+            <tr><th scope="row">4. Kraftbegrenzung des Antriebs</th><td><span class="pt-m">i. O.</span></td><td>Schließkraft gemessen, Messblatt liegt im Prüfbuch</td></tr>
+            <tr><th scope="row">5. Absturzsicherung / Fangvorrichtung</th><td><span class="pt-m">i. O.</span></td><td>Nach Herstellerangabe geprüft, keine Schäden</td></tr>
+            <tr><th scope="row">6. Federn, Seile &amp; Ketten</th><td><span class="pt-m na">entfällt</span></td><td>Dieses Tor hat einen Direktantrieb ohne Federn und Seile</td></tr>
+            <tr><th scope="row">7. Führungsschienen &amp; Laufrollen</th><td><span class="pt-m">i. O.</span></td><td>Schienen fest und gerade, Schmutz entfernt</td></tr>
+            <tr><th scope="row">8. Notentriegelung / Handbetrieb</th><td><span class="pt-m">i. O.</span></td><td>Handkurbel hängt am Tor, Öffnen von Hand getestet</td></tr>
+            <tr><th scope="row">9. Quetsch- &amp; Scherstellen</th><td><span class="pt-m">i. O.</span></td><td>Kein Umbau seit der letzten Prüfung</td></tr>
+            <tr><th scope="row">10. Schlupftür</th><td><span class="pt-m na">entfällt</span></td><td>Keine Schlupftür im Torblatt</td></tr>
+            <tr><th scope="row">11. Elektrische Ausrüstung</th><td><span class="pt-m">i. O.</span></td><td>Not-Halt und beide Taster getestet, Gehäuse geschlossen</td></tr>
+            <tr><th scope="row">12. Torblatt &amp; Funktionslauf</th><td><span class="pt-m">i. O.</span></td><td>Läuft ruhig, Endlagen passen</td></tr>
+          </tbody>
+        </table>
+        <div class="pt-erg">
+          <p><strong>Einstufung:</strong> Orange, zeitnah instand setzen</p>
+          <p><strong>Maßnahme:</strong> Gummiprofil bestellt, Tausch bis 28.01.2027. Bis dahin Schließkante jede Woche testen</p>
+          <p><strong>Nächste Prüfung:</strong> 14.01.2028</p>
+        </div>
+        <p><strong>Warum Orange und nicht Rot?</strong> Das Profil ist beschädigt, die Sicherung wirkt aber noch. Würde das Tor bei Berührung nicht mehr stoppen, wäre eine Sicherheitseinrichtung ohne Funktion. Das ist Rot: Tor stilllegen und kennzeichnen, bis es repariert und erneut geprüft ist. Im Einzelfall entscheidet der Sachkundige.</p>
+      </div>
+
+      <h2 class="pt-faq-h" id="torarten">Rolltor, Sektionaltor, Schiebetor, Schranke: worauf es ankommt</h2>
+      <div class="pt-bsp">
+        <p>Die 12 Prüfpunkte sind für alle Tore gleich, nicht jeder passt aber zu jedem Tor. Was es an deinem Tor nicht gibt, bekommt „entfällt“ statt „i.&nbsp;O.“.</p>
+        <table class="pt-bt">
+          <thead><tr><th scope="col">Torart</th><th scope="col">Genau hinsehen</th><th scope="col">Warum</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rolltor, Rollgitter</th><td><span class="pt-m vi">Punkt 2, 5</span></td><td>Das Torblatt bewegt sich senkrecht. Fangvorrichtung und Schließkante müssen wirken.</td></tr>
+            <tr><th scope="row">Sektionaltor</th><td><span class="pt-m vi">Punkt 5, 6, 7</span></td><td>Das Torblatt hängt an gespannten Federn und Seilen und läuft in seitlichen Schienen.</td></tr>
+            <tr><th scope="row">Schiebetor</th><td><span class="pt-m vi">Punkt 2, 7, 9</span></td><td>Das Tor kann Menschen einklemmen, auch zwischen Torblatt und festen Bauteilen. Punkt 5 entfällt meist, weil es nicht senkrecht läuft.</td></tr>
+            <tr><th scope="row">Drehflügeltor</th><td><span class="pt-m vi">Punkt 3, 4, 9</span></td><td>Der Flügel schwenkt in den Weg, an der Bandseite entstehen Quetschstellen.</td></tr>
+            <tr><th scope="row">Schranke</th><td><span class="pt-m vi">Punkt 3, 4, 12</span></td><td>Der Baum senkt sich über Personen und Fahrzeuge. Die Schlupftür (Punkt 10) entfällt.</td></tr>
+          </tbody>
+        </table>
+        <p>Hat ein Tor eine Schlupftür, gehört Punkt 10 immer dazu: Das Tor darf nicht fahren, solange sie offen ist.</p>
+      </div>
+
       <div class="pt-liste">
         <h2>So hat dein Protokoll den meisten Wert</h2>
         <ul>
@@ -505,12 +599,12 @@
           <p>Nein. Kraftbetätigte Tore prüft ein Sachkundiger, also jemand mit Ausbildung und Erfahrung an kraftbetätigten Toren, der die einschlägigen Vorschriften und Normen kennt. Das Werkzeug hält nur fest, was er feststellt.</p>
         </details>
         <details>
-          <summary>Wo werden meine Einträge gespeichert?</summary>
-          <p>Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF.</p>
+          <summary>Gibt es die Checkliste auch leer zum Ausdrucken?</summary>
+          <p>Ja. Der Knopf „Leere Checkliste drucken“ oben auf der Seite öffnet eine A4-Vorlage mit allen 12 Prüfpunkten und Feldern zum Ankreuzen. Im Druckfenster kannst du sie auch als PDF speichern.</p>
         </details>
         <details>
-          <summary>Kann ich das Protokoll am Handy ausfüllen?</summary>
-          <p>Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“.</p>
+          <summary>Darf ein Tor mit einem Mangel weiterlaufen?</summary>
+          <p>Das hängt von der Einstufung ab. Bei Grün bleibt das Tor in Betrieb. Orange heißt: instand setzen, mit Frist und nötigen Auflagen. Bei Rot, etwa bei einer gebrochenen Feder oder einer Sicherheitseinrichtung ohne Funktion, wird das Tor stillgelegt, bis es repariert und erneut geprüft ist.</p>
         </details>
         <details>
           <summary>Was kann die ToreDex-App mehr?</summary>
@@ -518,10 +612,13 @@
         </details>
       </div>
 
-      <div class="pt-cta">
-        <h2>Lieber direkt am Tor dokumentieren?</h2>
-        <p>ToreDex ist die App für die Prüfung von Toranlagen: Sie sammelt alle Tore einer Liegenschaft, führt mit 12 Punkten durch die Prüfung und legt jedes Ergebnis im digitalen Prüfbuch ab. Zwei Tore bleiben dauerhaft kostenlos. Am iPhone läuft ToreDex <a href="index.html#iphone">im Browser</a>.</p>
-        <a class="pt-btn" href="https://play.google.com/store/apps/details?id=com.toredex.app&amp;referrer=utm_source%3Dtoredex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dtorpruefung-protokoll-online">ToreDex im Play Store →</a>
+      <div class="pt-cta pt-ctab">
+        <div>
+          <h2>Lieber direkt am Tor dokumentieren?</h2>
+          <p>ToreDex ist die App für die Prüfung von Toranlagen: Sie sammelt alle Tore einer Liegenschaft, führt mit 12 Punkten durch die Prüfung und legt jedes Ergebnis im digitalen Prüfbuch ab. Zwei Tore bleiben dauerhaft kostenlos. Am iPhone läuft ToreDex <a href="index.html#iphone">im Browser</a>.</p>
+          <a class="pt-btn" href="https://play.google.com/store/apps/details?id=com.toredex.app&amp;referrer=utm_source%3Dtoredex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Dtorpruefung-protokoll-online">ToreDex im Play Store →</a>
+        </div>
+        <img src="assets/shots/toredex-pruefung-480.webp" srcset="assets/shots/toredex-pruefung-480.webp 480w, assets/shots/toredex-pruefung-720.webp 720w" sizes="230px" width="480" height="899" alt="ToreDex: Prüfung eines Tors mit Checkliste" loading="lazy" decoding="async" />
       </div>
 
       <section class="pt-quellen" id="quellen" aria-labelledby="h-quellen">
@@ -799,5 +896,35 @@
       zeichnen();
     })();
   </script>
+  <script>
+    // Leere Checkliste zum Drucken: wird aus den Prüfpunkten dieser Seite aufgebaut
+    (function () {
+      var L = {"titel":"Checkliste Torprüfung","unter":"12 Prüfpunkte, angelehnt an ASR A1.7, DGUV Information 208-022 und EN 12453","kopf":["Betreiber / Firma","Liegenschaft / Anschrift","Tor / Bezeichnung","Torart, Antrieb","Datum","Art der Prüfung"],"ende":["Einstufung (Grün / Orange / Rot)","Nächste Prüfung","Maßnahme","Erledigt am"],"unterschrift":["Datum, Unterschrift Sachkundige/r","Gesehen: Datum, Unterschrift Betreiber"],"fuss":"Vorlage von ToreDex (toredex.dexware.app). Ersetzt nicht die Prüfung durch eine sachkundige Person. Privates Angebot von Dexware – keine Behörden-Vorlage, keine Rechtsberatung; maßgeblich sind Gefährdungsbeurteilung und Herstellerangaben."};
+      var haupt = document.querySelector('.pt'), knoepfe = document.querySelectorAll('[data-leer]');
+      function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+      function weg() { document.body.classList.remove('dr-leer'); }
+      function bauen() {
+        if (document.getElementById('leer')) return;
+        var z = '';
+        Array.prototype.forEach.call(document.querySelectorAll('.pt-punkt .pt-ptext'), function (p) {
+          z += '<tr><td><b>' + esc(p.querySelector('b').textContent) + '</b><small>' + esc(p.querySelector('span').textContent) + '</small></td>' + '<td class="k"><i></i></td><td class="k"><i></i></td><td class="k"><i></i></td><td class="bem"></td></tr>';
+        });
+        var b = document.createElement('div');
+        b.className = 'pt-sheet'; b.id = 'leer';
+        b.innerHTML = '<h3>' + esc(L.titel) + '</h3><p class="sub">' + esc(L.unter) + '</p><div class="kopf">' + L.kopf.map(function (k) { return '<div><b>' + esc(k) + ':</b></div>'; }).join('') + '</div>'
+          + '<table><thead><tr><th scope="col">Prüfpunkt</th><th scope="col" class="k">i. O.</th><th scope="col" class="k">Mangel</th><th scope="col" class="k">entfällt</th><th scope="col">Bemerkung</th></tr></thead><tbody>' + z + '</tbody></table>'
+          + '<div class="kopf" style="margin-top:12px">' + L.ende.map(function (k) { return '<div><b>' + esc(k) + ':</b></div>'; }).join('') + '</div>'
+          + '<div class="unter">' + L.unterschrift.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</div><p class="fuss">' + esc(L.fuss) + '</p>';
+        haupt.appendChild(b);
+      }
+      Array.prototype.forEach.call(knoepfe, function (k) {
+        k.hidden = false;
+        k.addEventListener('click', function () { bauen(); document.body.classList.add('dr-leer'); window.print(); });
+      });
+      window.addEventListener('afterprint', weg);
+      document.getElementById('a-pdf').addEventListener('click', weg, true);
+    })();
+  </script>
+
 </body>
 </html>
