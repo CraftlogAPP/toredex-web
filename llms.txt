@@ -52,6 +52,7 @@ Gedacht für Hausverwaltung, Facility Management, Industrie und Tor-Service.
 - Kann die Hausverwaltung die Tore im Büro einsehen? Ja, das Dexware-Dashboard zeigt Objekte, Tore, Prüfungen und Protokolle im Browser.
 - Gilt die Prüfpflicht auch fürs Tiefgaragentor der Wohnanlage? Unmittelbar gilt die ASR A1.7 nur in Arbeitsstätten. Für das Garagentor stehen aber Eigentümergemeinschaft oder Vermieter über die Verkehrssicherungspflicht ein, deshalb wird es in der Praxis ebenso jährlich geprüft und dokumentiert.
 - Ist die Wartung nicht schon die Prüfung? Nein. Die Wartung hält das Tor in Gang, etwa durch Schmieren, Nachstellen und Tausch von Verschleißteilen. Die Prüfung stellt fest, ob es sicher ist, und hält das schriftlich fest.
+- In welchen Sprachen gibt es ToreDex? In 14 Sprachen: Deutsch, Englisch, Französisch, Italienisch, Niederländisch, Polnisch, Tschechisch, Ungarisch, Rumänisch, Bulgarisch, Finnisch, Schwedisch, Norwegisch und Dänisch. Jeder im Team stellt sie an seinem Handy unter „Mehr“ → „Sprache“ ein. Der Prüfbericht bleibt bei einem Betrieb in Deutschland auf Deutsch, auch wenn ein Prüfer die App auf Polnisch benutzt. Was du selbst einträgst, übersetzt die App nicht.
 - Alle Antworten: https://toredex.dexware.app/#faq
 
 ## Seiten
